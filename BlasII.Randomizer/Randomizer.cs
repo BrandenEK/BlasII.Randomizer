@@ -113,7 +113,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     protected override void OnRegisterServices(ModServiceProvider provider)
     {
-        provider.RegisterNewGameMenu(new RandomizerMenu());
+        if (!ModHelper.IsModLoadedByName("Multiworld"))
+            provider.RegisterNewGameMenu(new RandomizerMenu());
     }
 
     protected override void OnUpdate()
