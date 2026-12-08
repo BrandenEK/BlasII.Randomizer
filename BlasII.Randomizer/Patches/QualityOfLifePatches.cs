@@ -26,6 +26,7 @@ class QualityOfLife_CurrentSettings_Patch
         AutoConvertMementos = false,
         DoubleOrbExperience = false,
         MaxPrieDieus = true,
+        QuickSwapAlts = true,
     };
 
     private static readonly QolSettings SETTINGS_DOUBLE = new()
@@ -38,5 +39,6 @@ class QualityOfLife_CurrentSettings_Patch
         AutoConvertMementos = false,
         DoubleOrbExperience = true,
         MaxPrieDieus = true,
+        QuickSwapAlts = true,
     };
 }
