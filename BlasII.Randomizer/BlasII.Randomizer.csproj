@@ -25,7 +25,7 @@
     <PackageReference Include="BlasII.Framework.UI" Version="0.1.1" />
     <PackageReference Include="BlasII.GameLibs" Version="3.0.0" />
     <PackageReference Include="BlasII.ModdingAPI" Version="2.1.0" />
-    <PackageReference Include="BlasII.QualityOfLife" Version="2.1.2" />
+    <PackageReference Include="BlasII.QualityOfLife" Version="2.2.1" />
   </ItemGroup>
 
   <Target Name="Development" AfterTargets="PostBuildEvent">
