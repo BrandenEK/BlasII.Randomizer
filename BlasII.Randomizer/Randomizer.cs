@@ -132,6 +132,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
         ProcessKeybindInput();
 
+        PopupMessageFix.OnUpdate();
+
 #if DEBUG
         if (UnityEngine.Input.GetKeyDown(KeyCode.KeypadMinus))
         {
@@ -238,9 +240,9 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     private void Keybind_Settings()
     {
         ModLog.Info("Displaying settings");
-
-        Patches.UIManager_OnUpdate_Patch.NextPopupToShow = "TESTPOPUP_id";
         var message = Resources.FindObjectsOfTypeAll<PopupMessageID>().First(x => x.name == "TESTPOPUP_id");
+
+        PopupMessageFix.CacheNextPopup(message);
         CoreCache.UINavigationHelper.ShowPopupMessageAsync(message, false, new Il2CppSystem.Threading.CancellationToken());
     }
 
