@@ -79,6 +79,10 @@ public class NewBenchmarks
             {
                 StartingWeapon = 3
             };
+            yield return new SettingsWithDescription("Start Embrujo")
+            {
+                StartingWeapon = 4
+            };
             yield return new SettingsWithDescription("Vanilla cherubs")
             {
                 ShuffleCherubs = false
