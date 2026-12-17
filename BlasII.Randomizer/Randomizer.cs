@@ -4,6 +4,7 @@ using BlasII.ModdingAPI.Assets;
 using BlasII.ModdingAPI.Helpers;
 using BlasII.ModdingAPI.Persistence;
 using BlasII.Randomizer.Features.PopupMessages;
+using BlasII.Randomizer.Features.StartingEquipment;
 using BlasII.Randomizer.Handlers;
 using BlasII.Randomizer.ItemDisplay;
 using BlasII.Randomizer.Services;
@@ -65,6 +66,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     // Features
 
     internal PopupMessageFix PopupMessageFix { get; private set; }
+    internal StartingEquipmentGiver StartingEquipmentGiver { get; private set; }
 
     // Properties
 
@@ -77,11 +79,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     /// Whether or not randomizer effects should take place.  Used for testing item/location ids
     /// </summary>
     public bool IsRandomizerMode { get; } = true;
-
-    /// <summary>
-    /// Whether a new game has just started and the player hasn't received their starting equipment yet
-    /// </summary>
-    public bool IsNewGame { get; private set; } = false;
 
     /// <summary>
     /// Used by the menu patches to skip empty saves
@@ -117,6 +114,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
         // Initialize features
         PopupMessageFix = new PopupMessageFix();
+        StartingEquipmentGiver = new StartingEquipmentGiver();
     }
 
     protected override void OnRegisterServices(ModServiceProvider provider)
@@ -169,9 +167,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         ModLog.Info($"Performing shuffle for seed {CurrentSettings.Seed}");
         ItemHandler.ShuffleItems(CurrentSettings.Seed, CurrentSettings);
 
-        SetQuestValue("ST00", "WEAPON_EVENT", true);
-        SetQuestValue("ST00", "INTRO", true);
-        IsNewGame = true;
+        StartingEquipmentGiver.OnNewGame();
+
         TotalSeedsGenerated++;
     }
 
@@ -252,34 +249,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
         CoreCache.UINavigationHelper.ShowLoadingWindow();
         CoreCache.PlayerSpawn.SpawnFromPrieDieu();
-    }
-
-    /// <summary>
-    /// Gives the starting equipment, only called if it hasnt already given it
-    /// </summary>
-    public void GiveStartingEquipment()
-    {
-        ModLog.Info("Giving starting equipment");
-        IsNewGame = false;
-
-        // Unlock starting weapon
-        var weapon = AssetStorage.Weapons[(WEAPON_IDS)CurrentSettings.RealStartingWeapon];
-        CoreCache.EquipmentManager.Unlock(weapon);
-        CoreCache.PlayerSpawn.PlayerControllerRef.GetAbility<ChangeWeaponAbility>().ChangeWeapon(weapon);
-
-        // Give lance
-        AssetStorage.PlayerInventory.AddItemAsync(AssetStorage.QuestItems["QI70"]);
-
-        // Fill orb xp
-        if (CurrentSettings.MartyrdomExperience == 2 || CurrentSettings.MartyrdomExperience == 3)
-        {
-            AssetStorage.PlayerStats.SetCurrentUpgrades(AssetStorage.RangeStats["OrbExperience"], 40);
-        }
-
-        // TEMPORARY: lock certain abilities because I have no idea how they persist
-        var abilities = new ABILITY_IDS[] { ABILITY_IDS.AirDash, ABILITY_IDS.AirJump, ABILITY_IDS.GlassWalk, ABILITY_IDS.GoldFlask, ABILITY_IDS.MagicRingClimb, ABILITY_IDS.WallClimb };
-        foreach (var ability in abilities.Select(x => AssetStorage.Abilities[x]))
-            CoreCache.AbilitiesUnlockManager.SetAbility(ability, false);
     }
 
     // Special rooms

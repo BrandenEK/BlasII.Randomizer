@@ -3,7 +3,6 @@ using HarmonyLib;
 using Il2CppTGK.Game;
 using Il2CppTGK.Game.Components;
 using Il2CppTGK.Game.Components.Characters;
-using Il2CppTGK.Game.Managers;
 
 namespace BlasII.Randomizer.Patches;
 
@@ -20,19 +19,6 @@ class FadeSprite_DoFadeWithThisIndex_Patch
 
         ModLog.Info("Preventing fade of cherub altar");
         return false;
-    }
-}
-
-/// <summary>
-/// Give start equipment if player just spawned in a new game
-/// </summary>
-[HarmonyPatch(typeof(AbilityLockManager), nameof(AbilityLockManager.OnPlayerSpawned))]
-class AbilityLockManager_OnPlayerSpawned_Patch
-{
-    public static void Postfix()
-    {
-        if (Main.Randomizer.IsNewGame)
-            Main.Randomizer.GiveStartingEquipment();
     }
 }
 
