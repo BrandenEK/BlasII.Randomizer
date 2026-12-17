@@ -37,6 +37,8 @@ internal class LockPlacer : ILockPlacer
     {
         locks.Add(new Lock(_locations["Z1064.i0"], _items["QI69"])); // Incense of the Envoys
         locks.Add(new Lock(_locations["Z2834.l0"], _items["PR101"])); // Prayer of the Penitent One
+
+        locks.Add(new Lock(_locations["Z2904.i0"], _items["RP"])); // Ring of the Perfidy TEMPORARY !!!!
     }
 
     private void PlaceCherubLocks(List<Lock> locks)
