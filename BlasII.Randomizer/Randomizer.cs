@@ -1,8 +1,8 @@
 ﻿using BlasII.Framework.Menus;
 using BlasII.ModdingAPI;
-using BlasII.ModdingAPI.Assets;
 using BlasII.ModdingAPI.Helpers;
 using BlasII.ModdingAPI.Persistence;
+using BlasII.Randomizer.Features.Keybindings;
 using BlasII.Randomizer.Features.PopupMessages;
 using BlasII.Randomizer.Features.StartingEquipment;
 using BlasII.Randomizer.Handlers;
@@ -14,10 +14,7 @@ using BlasII.Randomizer.Shuffle.Implementations;
 using BlasII.Randomizer.Storages;
 using Il2Cpp;
 using Il2CppTGK.Game;
-using Il2CppTGK.Game.Components.Abilities;
 using Il2CppTGK.Game.Components.Interactables;
-using Il2CppTGK.Game.PopupMessages;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -65,6 +62,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     // Features
 
+    // Features were implemented 12/17/2026.  Existing handlers/new things should be converted into features
+    internal KeybindHandler KeybindHandler { get; private set; }
     internal PopupMessageFix PopupMessageFix { get; private set; }
     internal StartingEquipmentGiver StartingEquipmentGiver { get; private set; }
 
@@ -87,11 +86,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     protected override void OnInitialize()
     {
-        InputHandler.RegisterDefaultKeybindings(new Dictionary<string, KeyCode>()
-        {
-            { "DisplaySettings", KeyCode.F8 },
-            { "RespawnPlayer", KeyCode.F9 },
-        });
         LocalizationHandler.RegisterDefaultLanguage("en");
 
         // Initialize storages
@@ -113,6 +107,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         ItemDisplayer = new ItemDisplayer();
 
         // Initialize features
+        KeybindHandler = new KeybindHandler(InputHandler);
         PopupMessageFix = new PopupMessageFix();
         StartingEquipmentGiver = new StartingEquipmentGiver();
     }
@@ -128,16 +123,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         if (!SceneHelper.GameSceneLoaded)
             return;
 
-        ProcessKeybindInput();
-
+        KeybindHandler.OnUpdate();
         PopupMessageFix.OnUpdate();
-
-#if DEBUG
-        if (UnityEngine.Input.GetKeyDown(KeyCode.KeypadMinus))
-        {
-            ModLog.Error("DEBUG INPUT");
-        }
-#endif
     }
 
     protected override void OnSceneLoaded(string sceneName)
@@ -221,34 +208,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     public void LoadGlobal(RandomizerGlobalData data)
     {
         TotalSeedsGenerated = data.SeedsGenerated;
-    }
-
-    private void ProcessKeybindInput()
-    {
-        if (InputHandler.InputBlocked)
-            return;
-
-        if (InputHandler.GetKeyDown("DisplaySettings"))
-            Keybind_Settings();
-        //if (InputHandler.GetKeyDown("RespawnPlayer"))
-        //    Keybind_Respawn();
-    }
-
-    private void Keybind_Settings()
-    {
-        ModLog.Info("Displaying settings");
-        var message = Resources.FindObjectsOfTypeAll<PopupMessageID>().First(x => x.name == "TESTPOPUP_id");
-
-        PopupMessageFix.CacheNextPopup(message);
-        CoreCache.UINavigationHelper.ShowPopupMessageAsync(message, false, new Il2CppSystem.Threading.CancellationToken());
-    }
-
-    private void Keybind_Respawn()
-    {
-        ModLog.Info("Respawning player"); // Not sure if this works so I am temporarily disabling it
-
-        CoreCache.UINavigationHelper.ShowLoadingWindow();
-        CoreCache.PlayerSpawn.SpawnFromPrieDieu();
     }
 
     // Special rooms
