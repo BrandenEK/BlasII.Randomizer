@@ -1,6 +1,6 @@
 ﻿using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Assets;
-using BlasII.Randomizer.Shops;
+using BlasII.Randomizer.Features.Shops;
 using BlasII.Randomizer.Storages;
 using Il2CppTGK.Game;
 using System;

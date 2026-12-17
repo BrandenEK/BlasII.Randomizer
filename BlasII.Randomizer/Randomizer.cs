@@ -4,12 +4,12 @@ using BlasII.ModdingAPI.Helpers;
 using BlasII.ModdingAPI.Persistence;
 using BlasII.Randomizer.Features.Keybindings;
 using BlasII.Randomizer.Features.PopupMessages;
+using BlasII.Randomizer.Features.Shops;
 using BlasII.Randomizer.Features.StartingEquipment;
 using BlasII.Randomizer.Handlers;
 using BlasII.Randomizer.ItemDisplay;
 using BlasII.Randomizer.Services;
 using BlasII.Randomizer.Settings;
-using BlasII.Randomizer.Shops;
 using BlasII.Randomizer.Shuffle.Implementations;
 using BlasII.Randomizer.Storages;
 using Il2Cpp;
@@ -36,8 +36,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     /// <inheritdoc/>
     public ItemHandler ItemHandler { get; private set; }
-    /// <inheritdoc/>
-    public ShopHandler ShopHandler { get; private set; }
 
     // Storages
 
@@ -65,6 +63,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     // Features were implemented 12/17/2026.  Existing handlers/new things should be converted into features
     internal KeybindHandler KeybindHandler { get; private set; }
     internal PopupMessageHandler PopupMessageHandler { get; private set; }
+    internal ShopHandler ShopHandler { get; private set; }
     internal StartingEquipmentHandler StartingEquipmentHandler { get; private set; }
 
     // Properties
@@ -101,7 +100,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         ItemHandler = new ItemHandler(true
             ? new ComponentShuffler(ItemLocationStorage.AsDictionary, ItemStorage.AsDictionary, false)
             : new DebugShuffler(ItemLocationStorage.AsDictionary, "GO"));
-        ShopHandler = new ShopHandler();
 
         // Initialize new things
         ItemDisplayer = new ItemDisplayer();
@@ -109,6 +107,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         // Initialize features
         KeybindHandler = new KeybindHandler(InputHandler);
         PopupMessageHandler = new PopupMessageHandler();
+        ShopHandler = new ShopHandler();
         StartingEquipmentHandler = new StartingEquipmentHandler();
     }
 
@@ -145,8 +144,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
             case "Z3007": case "Z3107": case "Z3122": case "Z3211": LoadStackableRemovalRoom(); break;
         }
 
-        // This might not be needed anymore?
-        CoreCache.Shop.cachedInstancedShops.Clear();
+        ShopHandler.OnSceneLoaded(sceneName);
     }
 
     protected override void OnNewGame()
