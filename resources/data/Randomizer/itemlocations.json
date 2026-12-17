@@ -444,7 +444,7 @@
     {
         "id": "Z05BZ04.l0",
         "name": "Floor chest",
-        "logic": "doublejump + censer"
+        "logic": "wallclimb + censerfx + rapierfx"
     },
     {
         "id": "Z05BZ05.l1",
@@ -454,7 +454,7 @@
     {
         "id": "Z05BZ06.l0",
         "name": "Floor basin",
-        "logic": "doublejump + censer"
+        "logic": "wallclimb + censerfx + rapierfx"
     },
     {
         "id": "Z0602.l2",
@@ -692,7 +692,7 @@
     {
         "id": "Z0846.l22",
         "name": "Platforming chest",
-        "logic": "wallclimb + glasswalk + doublejump + censer"
+        "logic": "wallclimb + glasswalk + doublejump + censer + rosaryfx"
     },
     {
         "id": "Z0901.l1",
@@ -870,7 +870,7 @@
         "id": "Z1064.i0",
         "name": "Incense reward",
         "flags": "V",
-        "logic": "wallclimb + doublejump + airdash + ringclimb + glasswalk + censer + rapier + rosaryfx + meaculpa + mudkey + ceramickey"
+        "logic": "wallclimb + doublejump + airdash + ringclimb + glasswalk + censer + rapier + rosaryfx + meaculpa + mudkey + ceramickey + goldfigures"
     },
     {
         "id": "Z1065.l4",
@@ -1240,7 +1240,7 @@
         "id": "Z1722.i1",
         "name": "Mud woman reward",
         "flags": "D",
-        "logic": "censer + rapier"
+        "logic": "censer + rapier + doublejump + airdash"
     },
     {
         "id": "Z1801.l1",
