@@ -870,7 +870,7 @@
         "id": "Z1064.i0",
         "name": "Incense reward",
         "flags": "V",
-        "logic": "wallclimb + doublejump + airdash + ringclimb + glasswalk + censer + rapier + rosaryfx + meaculpa + mudkey + ceramickey + goldfigures"
+        "logic": "wallclimb + doublejump + airdash + ringclimb + glasswalk + censer + rapier + rosaryfx + meaculpa + mudkey + ceramickey + goldfigures >= 4"
     },
     {
         "id": "Z1065.l4",
