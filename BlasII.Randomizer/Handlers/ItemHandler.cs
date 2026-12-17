@@ -26,15 +26,19 @@ public class ItemHandler
 
     public Item GetItemAtLocation(string locationId)
     {
-        if (_mappedItems.TryGetValue(locationId, out string item))
+        if (!_mappedItems.TryGetValue(locationId, out string itemId))
         {
-            return Main.Randomizer.ItemStorage[item];
-        }
-        else
-        {
-            ModLog.Error(locationId + " does not have a mapped item!");
+            ModLog.Error($"{locationId} does not have a mapped item!");
             return Main.Randomizer.ItemStorage.InvalidItem;
         }
+
+        if (!Main.Randomizer.ItemStorage.TryGetValue(itemId, out Item item))
+        {
+            ModLog.Error($"{locationId} maps to an invalid item {itemId}");
+            return Main.Randomizer.ItemStorage.InvalidItem;
+        }
+
+        return item;
     }
 
     public void GiveItemAtLocation(string locationId)

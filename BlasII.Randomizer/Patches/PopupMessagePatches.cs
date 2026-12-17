@@ -3,7 +3,7 @@ using BlasII.Randomizer.Settings;
 using HarmonyLib;
 using Il2CppPlaymaker.UI;
 using Il2CppTGK.Game.Components.UI;
-using Il2CppTGK.Game.PopupMessages;
+using Il2CppTGK.Game.Managers;
 using System.Linq;
 
 namespace BlasII.Randomizer.Patches;
@@ -39,6 +39,38 @@ namespace BlasII.Randomizer.Patches;
 //    }
 //}
 
+[HarmonyPatch(typeof(UIManager), nameof(UIManager.OnUpdate))]
+class UIManager_OnUpdate_Patch
+{
+    public static void Postfix(UIManager __instance)
+    {
+        var window = __instance.ObtainForemostWindow();
+
+        if (window == null || window.GetIl2CppType().Name != "PopupMessageLogic" || NextPopupToShow == null)
+            return;
+
+        var popupWindow = window.Cast<PopupMessageLogic>();
+
+        // When reading the CR door, show how many keys you must find
+        if (NextPopupToShow == "MSG_0003_id")
+        {
+            string text = Main.Randomizer.LocalizationHandler.Localize("popup/keys").Replace("*", Main.Randomizer.CurrentSettings.RealRequiredKeys.ToString());
+            popupWindow.textCtrl.SetText(text);
+            return;
+        }
+
+        // When pressing the display button, show the current settings
+        if (NextPopupToShow == "TESTPOPUP_id")
+        {
+            string text = Main.Randomizer.CurrentSettings.FormatInfo();
+            popupWindow.textCtrl.SetText(text);
+            return;
+        }
+    }
+
+    public static string NextPopupToShow { get; set; } = null;
+}
+
 /// <summary>
 /// Skip display message when interacting with certain objects
 /// </summary>
@@ -48,7 +80,8 @@ class ShowPopupMessage_OnEnter_Patch
     public static bool Prefix(ShowPopupMessage __instance)
     {
         string message = __instance.messageId?.name ?? "INVALID_id";
-        
+        UIManager_OnUpdate_Patch.NextPopupToShow = message;
+
         if (!SKIPPED_MESSAGES.Contains(message))
             return true;
 

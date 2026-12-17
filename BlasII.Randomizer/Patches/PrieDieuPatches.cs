@@ -1,7 +1,5 @@
 ﻿using BlasII.ModdingAPI;
 using HarmonyLib;
-using Il2CppSystem;
-using Il2CppSystem.Threading;
 using Il2CppTGK.Game.Components.Projectiles;
 using Il2CppTGK.Game.Components.UI;
 
@@ -10,13 +8,21 @@ namespace BlasII.Randomizer.Patches;
 /// <summary>
 /// Change teleport option to the starting room
 /// </summary>
-[HarmonyPatch(typeof(PrieuDieuMenuLogic), nameof(PrieuDieuMenuLogic.AddElementAsync), typeof(string), typeof(string), typeof(Action), typeof(CancellationToken))]
-class PrieuDieuMenuLogic_AddElementAsync_Patch
+[HarmonyPatch(typeof(PrieuDieuMenuLogic), nameof(PrieuDieuMenuLogic.SelectElement))]
+class PrieuDieuMenuLogic_SelectElement_Patch
 {
-    public static void Prefix(string itemName, ref string caption)
+    public static void Postfix(PrieuDieuMenuLogic __instance)
     {
-        if (itemName == "TeleportToHUBUpgrade")
-            caption = Main.Randomizer.LocalizationHandler.Localize("dialog/travel");
+        for (int i = 0; i < __instance.options.Count; i++)
+        {
+            var element = __instance.options[i].element;
+
+            if (element.name == "Option_TeleportToHUBUpgrade")
+            {
+                element.selectText.SetText(Main.Randomizer.LocalizationHandler.Localize("dialog/travel"));
+                break;
+            }
+        }
     }
 }
 
