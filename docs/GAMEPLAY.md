@@ -61,3 +61,8 @@
 ### The Prisoner
 - You can not choose to spare him
 - One item is obtainable from his corpse, one is obtainable from the traveling merchant
+
+---
+
+### Crescencia
+- The complete ring will always be located at Eliseo's reward.  This is only temporary until a better fix for the questline is found.
