@@ -6,7 +6,7 @@ using Il2CppTGK.Game;
 using Il2CppTGK.Game.Managers;
 using System.Linq;
 
-namespace BlasII.Randomizer.Gameplay.OrbExperience;
+namespace BlasII.Randomizer.Features.OrbExperience;
 
 /// <summary>
 /// Gives some marks when certain bosses are defeated, based on your settings
