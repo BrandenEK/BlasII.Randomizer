@@ -968,7 +968,7 @@
         "id": "Z1303.c0",
         "name": "Glass bridge cherub",
         "flags": "C",
-        "logic": "wallclimb + doublejump + airdash + ringclimb + rosaryfx + censer + rapier"
+        "logic": "wallclimb + doublejump + airdash + ringclimb + glasswalk + rosaryfx + censer + rapier"
     },
     {
         "id": "Z1304.c0",
