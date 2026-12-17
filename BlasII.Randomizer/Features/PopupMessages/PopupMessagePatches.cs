@@ -6,7 +6,7 @@ using Il2CppTGK.Game.Components.UI;
 using Il2CppTGK.Game.Managers;
 using System.Linq;
 
-namespace BlasII.Randomizer.Patches;
+namespace BlasII.Randomizer.Features.PopupMessages;
 
 /// <summary>
 /// Change display message when interacting with certain objects

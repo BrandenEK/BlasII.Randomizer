@@ -3,6 +3,7 @@ using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Assets;
 using BlasII.ModdingAPI.Helpers;
 using BlasII.ModdingAPI.Persistence;
+using BlasII.Randomizer.Features.PopupMessages;
 using BlasII.Randomizer.Handlers;
 using BlasII.Randomizer.ItemDisplay;
 using BlasII.Randomizer.Services;
@@ -61,6 +62,10 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     public ItemDisplayer ItemDisplayer { get; private set; }
 
+    // Features
+
+    internal PopupMessageFix PopupMessageFix { get; private set; }
+
     // Properties
 
     /// <summary>
@@ -109,6 +114,9 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
         // Initialize new things
         ItemDisplayer = new ItemDisplayer();
+
+        // Initialize features
+        PopupMessageFix = new PopupMessageFix();
     }
 
     protected override void OnRegisterServices(ModServiceProvider provider)
