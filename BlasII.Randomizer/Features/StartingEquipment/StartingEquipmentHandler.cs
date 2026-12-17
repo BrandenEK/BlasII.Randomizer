@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace BlasII.Randomizer.Features.StartingEquipment;
 
-internal class StartingEquipmentGiver
+internal class StartingEquipmentHandler
 {
     private bool _isNewGame = false;
 

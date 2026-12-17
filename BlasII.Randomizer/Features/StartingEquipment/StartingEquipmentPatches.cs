@@ -11,6 +11,6 @@ class AbilityLockManager_OnPlayerSpawned_Patch
 {
     public static void Postfix()
     {
-        Main.Randomizer.StartingEquipmentGiver.GiveStartingEquipment();
+        Main.Randomizer.StartingEquipmentHandler.GiveStartingEquipment();
     }
 }

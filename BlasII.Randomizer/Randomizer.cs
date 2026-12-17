@@ -64,8 +64,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     // Features were implemented 12/17/2026.  Existing handlers/new things should be converted into features
     internal KeybindHandler KeybindHandler { get; private set; }
-    internal PopupMessageFix PopupMessageFix { get; private set; }
-    internal StartingEquipmentGiver StartingEquipmentGiver { get; private set; }
+    internal PopupMessageHandler PopupMessageHandler { get; private set; }
+    internal StartingEquipmentHandler StartingEquipmentHandler { get; private set; }
 
     // Properties
 
@@ -108,8 +108,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
         // Initialize features
         KeybindHandler = new KeybindHandler(InputHandler);
-        PopupMessageFix = new PopupMessageFix();
-        StartingEquipmentGiver = new StartingEquipmentGiver();
+        PopupMessageHandler = new PopupMessageHandler();
+        StartingEquipmentHandler = new StartingEquipmentHandler();
     }
 
     protected override void OnRegisterServices(ModServiceProvider provider)
@@ -124,7 +124,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
             return;
 
         KeybindHandler.OnUpdate();
-        PopupMessageFix.OnUpdate();
+        PopupMessageHandler.OnUpdate();
     }
 
     protected override void OnSceneLoaded(string sceneName)
@@ -154,7 +154,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         ModLog.Info($"Performing shuffle for seed {CurrentSettings.Seed}");
         ItemHandler.ShuffleItems(CurrentSettings.Seed, CurrentSettings);
 
-        StartingEquipmentGiver.OnNewGame();
+        StartingEquipmentHandler.OnNewGame();
 
         TotalSeedsGenerated++;
     }

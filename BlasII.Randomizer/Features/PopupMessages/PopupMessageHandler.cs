@@ -9,7 +9,7 @@ namespace BlasII.Randomizer.Features.PopupMessages;
 /// <summary>
 /// Handles modifying the PopupMessageLogic whenever a special one should be displayed
 /// </summary>
-internal class PopupMessageFix
+internal class PopupMessageHandler
 {
     private string _nextPopupToShow = null;
 

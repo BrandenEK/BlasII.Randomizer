@@ -49,7 +49,7 @@ internal class KeybindHandler
         ModLog.Info("Displaying settings");
         var message = Resources.FindObjectsOfTypeAll<PopupMessageID>().First(x => x.name == "TESTPOPUP_id");
 
-        Main.Randomizer.PopupMessageFix.CacheNextPopup(message);
+        Main.Randomizer.PopupMessageHandler.CacheNextPopup(message);
         CoreCache.UINavigationHelper.ShowPopupMessageAsync(message, false, new Il2CppSystem.Threading.CancellationToken());
     }
 
