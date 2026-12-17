@@ -1,22 +1,20 @@
 ﻿using BlasII.Framework.Menus;
 using BlasII.ModdingAPI;
-using BlasII.ModdingAPI.Assets;
 using BlasII.ModdingAPI.Helpers;
 using BlasII.ModdingAPI.Persistence;
+using BlasII.Randomizer.Features.Keybindings;
 using BlasII.Randomizer.Features.PopupMessages;
+using BlasII.Randomizer.Features.Shops;
+using BlasII.Randomizer.Features.StartingEquipment;
 using BlasII.Randomizer.Handlers;
 using BlasII.Randomizer.ItemDisplay;
 using BlasII.Randomizer.Services;
 using BlasII.Randomizer.Settings;
-using BlasII.Randomizer.Shops;
 using BlasII.Randomizer.Shuffle.Implementations;
 using BlasII.Randomizer.Storages;
 using Il2Cpp;
 using Il2CppTGK.Game;
-using Il2CppTGK.Game.Components.Abilities;
 using Il2CppTGK.Game.Components.Interactables;
-using Il2CppTGK.Game.PopupMessages;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -38,8 +36,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     /// <inheritdoc/>
     public ItemHandler ItemHandler { get; private set; }
-    /// <inheritdoc/>
-    public ShopHandler ShopHandler { get; private set; }
 
     // Storages
 
@@ -64,7 +60,11 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
 
     // Features
 
-    internal PopupMessageFix PopupMessageFix { get; private set; }
+    // Features were implemented 12/17/2026.  Existing handlers/new things should be converted into features
+    internal KeybindHandler KeybindHandler { get; private set; }
+    internal PopupMessageHandler PopupMessageHandler { get; private set; }
+    internal ShopHandler ShopHandler { get; private set; }
+    internal StartingEquipmentHandler StartingEquipmentHandler { get; private set; }
 
     // Properties
 
@@ -79,22 +79,12 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     public bool IsRandomizerMode { get; } = true;
 
     /// <summary>
-    /// Whether a new game has just started and the player hasn't received their starting equipment yet
-    /// </summary>
-    public bool IsNewGame { get; private set; } = false;
-
-    /// <summary>
     /// Used by the menu patches to skip empty saves
     /// </summary>
     public bool IsSlotLoaded { get; set; } = false;
 
     protected override void OnInitialize()
     {
-        InputHandler.RegisterDefaultKeybindings(new Dictionary<string, KeyCode>()
-        {
-            { "DisplaySettings", KeyCode.F8 },
-            { "RespawnPlayer", KeyCode.F9 },
-        });
         LocalizationHandler.RegisterDefaultLanguage("en");
 
         // Initialize storages
@@ -110,13 +100,15 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         ItemHandler = new ItemHandler(true
             ? new ComponentShuffler(ItemLocationStorage.AsDictionary, ItemStorage.AsDictionary, false)
             : new DebugShuffler(ItemLocationStorage.AsDictionary, "GO"));
-        ShopHandler = new ShopHandler();
 
         // Initialize new things
         ItemDisplayer = new ItemDisplayer();
 
         // Initialize features
-        PopupMessageFix = new PopupMessageFix();
+        KeybindHandler = new KeybindHandler(InputHandler);
+        PopupMessageHandler = new PopupMessageHandler();
+        ShopHandler = new ShopHandler();
+        StartingEquipmentHandler = new StartingEquipmentHandler();
     }
 
     protected override void OnRegisterServices(ModServiceProvider provider)
@@ -130,16 +122,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         if (!SceneHelper.GameSceneLoaded)
             return;
 
-        ProcessKeybindInput();
-
-        PopupMessageFix.OnUpdate();
-
-#if DEBUG
-        if (UnityEngine.Input.GetKeyDown(KeyCode.KeypadMinus))
-        {
-            ModLog.Error("DEBUG INPUT");
-        }
-#endif
+        KeybindHandler.OnUpdate();
+        PopupMessageHandler.OnUpdate();
     }
 
     protected override void OnSceneLoaded(string sceneName)
@@ -160,8 +144,7 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
             case "Z3007": case "Z3107": case "Z3122": case "Z3211": LoadStackableRemovalRoom(); break;
         }
 
-        // This might not be needed anymore?
-        CoreCache.Shop.cachedInstancedShops.Clear();
+        ShopHandler.OnSceneLoaded(sceneName);
     }
 
     protected override void OnNewGame()
@@ -169,9 +152,8 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
         ModLog.Info($"Performing shuffle for seed {CurrentSettings.Seed}");
         ItemHandler.ShuffleItems(CurrentSettings.Seed, CurrentSettings);
 
-        SetQuestValue("ST00", "WEAPON_EVENT", true);
-        SetQuestValue("ST00", "INTRO", true);
-        IsNewGame = true;
+        StartingEquipmentHandler.OnNewGame();
+
         TotalSeedsGenerated++;
     }
 
@@ -224,62 +206,6 @@ public class Randomizer : BlasIIMod, ISlotPersistentMod<RandomizerSlotData>, IGl
     public void LoadGlobal(RandomizerGlobalData data)
     {
         TotalSeedsGenerated = data.SeedsGenerated;
-    }
-
-    private void ProcessKeybindInput()
-    {
-        if (InputHandler.InputBlocked)
-            return;
-
-        if (InputHandler.GetKeyDown("DisplaySettings"))
-            Keybind_Settings();
-        //if (InputHandler.GetKeyDown("RespawnPlayer"))
-        //    Keybind_Respawn();
-    }
-
-    private void Keybind_Settings()
-    {
-        ModLog.Info("Displaying settings");
-        var message = Resources.FindObjectsOfTypeAll<PopupMessageID>().First(x => x.name == "TESTPOPUP_id");
-
-        PopupMessageFix.CacheNextPopup(message);
-        CoreCache.UINavigationHelper.ShowPopupMessageAsync(message, false, new Il2CppSystem.Threading.CancellationToken());
-    }
-
-    private void Keybind_Respawn()
-    {
-        ModLog.Info("Respawning player"); // Not sure if this works so I am temporarily disabling it
-
-        CoreCache.UINavigationHelper.ShowLoadingWindow();
-        CoreCache.PlayerSpawn.SpawnFromPrieDieu();
-    }
-
-    /// <summary>
-    /// Gives the starting equipment, only called if it hasnt already given it
-    /// </summary>
-    public void GiveStartingEquipment()
-    {
-        ModLog.Info("Giving starting equipment");
-        IsNewGame = false;
-
-        // Unlock starting weapon
-        var weapon = AssetStorage.Weapons[(WEAPON_IDS)CurrentSettings.RealStartingWeapon];
-        CoreCache.EquipmentManager.Unlock(weapon);
-        CoreCache.PlayerSpawn.PlayerControllerRef.GetAbility<ChangeWeaponAbility>().ChangeWeapon(weapon);
-
-        // Give lance
-        AssetStorage.PlayerInventory.AddItemAsync(AssetStorage.QuestItems["QI70"]);
-
-        // Fill orb xp
-        if (CurrentSettings.MartyrdomExperience == 2 || CurrentSettings.MartyrdomExperience == 3)
-        {
-            AssetStorage.PlayerStats.SetCurrentUpgrades(AssetStorage.RangeStats["OrbExperience"], 40);
-        }
-
-        // TEMPORARY: lock certain abilities because I have no idea how they persist
-        var abilities = new ABILITY_IDS[] { ABILITY_IDS.AirDash, ABILITY_IDS.AirJump, ABILITY_IDS.GlassWalk, ABILITY_IDS.GoldFlask, ABILITY_IDS.MagicRingClimb, ABILITY_IDS.WallClimb };
-        foreach (var ability in abilities.Select(x => AssetStorage.Abilities[x]))
-            CoreCache.AbilitiesUnlockManager.SetAbility(ability, false);
     }
 
     // Special rooms

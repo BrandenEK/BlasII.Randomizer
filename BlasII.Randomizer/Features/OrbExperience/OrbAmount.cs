@@ -1,5 +1,5 @@
 ﻿
-namespace BlasII.Randomizer.Gameplay.OrbExperience;
+namespace BlasII.Randomizer.Features.OrbExperience;
 
 internal class OrbAmount(int vanilla, int better)
 {

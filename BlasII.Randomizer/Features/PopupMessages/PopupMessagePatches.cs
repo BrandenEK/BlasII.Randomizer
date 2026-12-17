@@ -14,7 +14,7 @@ class ShowPopupMessage_OnEnter_Patch
     public static bool Prefix(ShowPopupMessage __instance)
     {
         string message = __instance.messageId?.name ?? "INVALID_id";
-        Main.Randomizer.PopupMessageFix.CacheNextPopup(__instance.messageId);
+        Main.Randomizer.PopupMessageHandler.CacheNextPopup(__instance.messageId);
 
         if (!SKIPPED_MESSAGES.Contains(message))
             return true;

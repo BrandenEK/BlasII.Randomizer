@@ -1,5 +1,5 @@
 ﻿using BlasII.ModdingAPI.Assets;
-using BlasII.Randomizer.Gameplay.OrbExperience;
+using BlasII.Randomizer.Features.OrbExperience;
 using BlasII.Randomizer.Models;
 using BlasII.Randomizer.Shuffle.Models;
 using BlasII.Randomizer.Storages;

@@ -4,7 +4,7 @@ using HarmonyLib;
 using Il2CppSystem.Threading.Tasks;
 using Il2CppTGK.Game.Components.UI;
 
-namespace BlasII.Randomizer.Patches;
+namespace BlasII.Randomizer.Features.SlotRedesign;
 
 /// <summary>
 /// Prevent ascending any saves

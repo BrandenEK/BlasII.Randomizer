@@ -1,5 +1,5 @@
 ﻿
-namespace BlasII.Randomizer.Shops;
+namespace BlasII.Randomizer.Features.Shops;
 
 /// <summary>
 /// Characterizes how an item will be priced in the shop

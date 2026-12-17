@@ -12,7 +12,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace BlasII.Randomizer.Shops;
+namespace BlasII.Randomizer.Features.Shops;
 
 /// <summary>
 /// Force order recalculation of shop items

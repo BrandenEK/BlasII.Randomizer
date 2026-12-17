@@ -1,15 +1,22 @@
 ﻿using BlasII.Randomizer.Models;
+using Il2CppTGK.Game;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace BlasII.Randomizer.Shops;
+namespace BlasII.Randomizer.Features.Shops;
 
 /// <summary>
 /// Stores information for the shops
 /// </summary>
 public class ShopHandler
 {
+    public void OnSceneLoaded(string sceneName)
+    {
+        // This might not be needed anymore?
+        CoreCache.Shop.cachedInstancedShops.Clear();
+    }
+
     /// <summary>
     /// Calculates the item costs for the specified shop
     /// </summary>

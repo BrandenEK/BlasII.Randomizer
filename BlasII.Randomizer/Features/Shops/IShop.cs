@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace BlasII.Randomizer.Shops;
+namespace BlasII.Randomizer.Features.Shops;
 
 /// <summary>
 /// Provides functionality for one of the shops
