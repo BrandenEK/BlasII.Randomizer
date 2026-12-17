@@ -2,7 +2,7 @@
 using HarmonyLib;
 using Il2CppPlaymaker.UI;
 
-namespace BlasII.Randomizer.Patches;
+namespace BlasII.Randomizer.Features.StorySkip;
 
 /// <summary>
 /// Skip showing the map popup at the beginning - Probably unnecessary since the trigger is removed
