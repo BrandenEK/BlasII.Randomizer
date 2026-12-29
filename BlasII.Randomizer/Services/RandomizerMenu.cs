@@ -8,7 +8,6 @@ using Il2CppTMPro;
 using System.Diagnostics;
 using System.Text;
 using UnityEngine;
-using UnityEngine.TextCore;
 
 namespace BlasII.Randomizer.Services;
 
@@ -136,8 +135,6 @@ public class RandomizerMenu : ModMenu
     /// <inheritdoc/>
     protected override void CreateUI(Transform ui)
     {
-        FixFontUnderline();
-
         var toggle = new ToggleCreator(this)
         {
             BoxSize = 55,
@@ -242,10 +239,10 @@ public class RandomizerMenu : ModMenu
         {
             Name = "UniqueID",
             Parent = ui,
-            Position = new Vector2(0, -130),
             Pivot = Vector2.zero,
-            XRange = Vector2.zero,
-            YRange = Vector2.zero,
+            AnchorX = Vector2.zero,
+            AnchorY = Vector2.zero,
+            Position = new Vector2(0, -130),
         }).AddText(new TextCreationOptions()
         {
             Contents = "Unique ID: ---",
@@ -259,11 +256,11 @@ public class RandomizerMenu : ModMenu
         {
             Name = "HelpText",
             Parent = ui,
+            Pivot = new Vector2(1, 0),
+            AnchorX = Vector2.one,
+            AnchorY = Vector2.zero,
             Position = new Vector2(0, -130),
             Size = new Vector2(400, 100),
-            Pivot = new Vector2(1, 0),
-            XRange = Vector2.one,
-            YRange = Vector2.zero,
         }).AddText(new TextCreationOptions()
         {
             Contents = "<u>Click here for more info</u>",
@@ -274,15 +271,6 @@ public class RandomizerMenu : ModMenu
         }).AddShadow();
 
         AddClickable(_helpText.normalText.rectTransform, false, OpenGithubLink);
-    }
-
-    private void FixFontUnderline()
-    {
-        ModLog.Warn("Fixing blasphemous font underline offset");
-
-        FaceInfo info = UIModder.Fonts.Blasphemous.faceInfo.MemberwiseClone().Cast<FaceInfo>();
-        info.underlineOffset = -1.8f;
-        UIModder.Fonts.Blasphemous.faceInfo = info;
     }
 
     private void OpenGithubLink()
