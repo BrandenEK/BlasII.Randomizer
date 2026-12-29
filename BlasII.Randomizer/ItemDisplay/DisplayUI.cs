@@ -91,11 +91,11 @@ public class DisplayUI
         {
             Name = "RandoItemDisplay",
             Parent = UIModder.Parents.GameLogic,
-            Size = new Vector2(BACK_MIN_WIDTH, BACK_HEIGHT),
-            XRange = new Vector2(1, 1),
-            YRange = new Vector2(0, 0),
             Pivot = new Vector2(1, 0),
+            AnchorX = new Vector2(1, 1),
+            AnchorY = new Vector2(0, 0),
             Position = new Vector2(-BACK_OFFSET, BACK_OFFSET),
+            Size = new Vector2(BACK_MIN_WIDTH, BACK_HEIGHT),
         });
 
         holder.AddImage(new ImageCreationOptions()
@@ -110,11 +110,11 @@ public class DisplayUI
         {
             Name = "LeftHolder",
             Parent = holder,
-            Size = new Vector2(ICON_HEIGHT, ICON_HEIGHT),
-            XRange = Vector2.zero,
-            YRange = Vector2.zero,
             Pivot = Vector2.zero,
+            AnchorX = Vector2.zero,
+            AnchorY = Vector2.zero,
             Position = new Vector2(ICON_POS_X, ICON_POS_Y),
+            Size = new Vector2(ICON_HEIGHT, ICON_HEIGHT),
         });
 
         _iconImage = UIModder.Create(new RectCreationOptions()
@@ -130,11 +130,11 @@ public class DisplayUI
         {
             Name = "LightImage",
             Parent = holder,
-            Size = new Vector2(100, LIGHT_HEIGHT),
-            XRange = Vector2.zero,
-            YRange = Vector2.zero,
             Pivot = Vector2.zero,
+            AnchorX = Vector2.zero,
+            AnchorY = Vector2.zero,
             Position = new Vector2(LIGHT_POS_X, LIGHT_POS_Y),
+            Size = new Vector2(100, LIGHT_HEIGHT),
         }).AddImage(new ImageCreationOptions()
         {
             Sprite = _lightSprite,
@@ -145,11 +145,11 @@ public class DisplayUI
         {
             Name = "MessageText",
             Parent = holder,
-            Size = new Vector2(100, TEXT_HEIGHT),
-            XRange = Vector2.zero,
-            YRange = Vector2.zero,
             Pivot = Vector2.zero,
+            AnchorX = Vector2.zero,
+            AnchorY = Vector2.zero,
             Position = new Vector2(TEXT_POS_X, TEXT_POS_Y),
+            Size = new Vector2(100, TEXT_HEIGHT),
         }).AddText(new TextCreationOptions()
         {
             Alignment = TextAlignmentOptions.Top,
@@ -165,11 +165,11 @@ public class DisplayUI
         {
             Name = "NameText",
             Parent = holder,
-            Size = new Vector2(100, TEXT_HEIGHT),
-            XRange = Vector2.zero,
-            YRange = Vector2.zero,
             Pivot = Vector2.zero,
+            AnchorX = Vector2.zero,
+            AnchorY = Vector2.zero,
             Position = new Vector2(TEXT_POS_X, TEXT_POS_Y),
+            Size = new Vector2(100, TEXT_HEIGHT),
         }).AddText(new TextCreationOptions()
         {
             Alignment = TextAlignmentOptions.Bottom,
