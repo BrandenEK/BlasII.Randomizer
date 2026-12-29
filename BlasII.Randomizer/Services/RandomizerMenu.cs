@@ -136,8 +136,6 @@ public class RandomizerMenu : ModMenu
     /// <inheritdoc/>
     protected override void CreateUI(Transform ui)
     {
-        FixFontUnderline();
-
         var toggle = new ToggleCreator(this)
         {
             BoxSize = 55,
@@ -274,15 +272,6 @@ public class RandomizerMenu : ModMenu
         }).AddShadow();
 
         AddClickable(_helpText.normalText.rectTransform, false, OpenGithubLink);
-    }
-
-    private void FixFontUnderline()
-    {
-        ModLog.Warn("Fixing blasphemous font underline offset");
-
-        FaceInfo info = UIModder.Fonts.Blasphemous.faceInfo.MemberwiseClone().Cast<FaceInfo>();
-        info.underlineOffset = -1.8f;
-        UIModder.Fonts.Blasphemous.faceInfo = info;
     }
 
     private void OpenGithubLink()

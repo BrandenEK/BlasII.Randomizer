@@ -59,7 +59,7 @@ class PlayerSpawnManager_TeleportPlayer_Patch2
 }
 
 /// <summary>
-/// When reloading a boss room after the fight, force deactivate it to prevent camera lock & fix the fade here
+/// When reloading a boss room after the fight, force deactivate it to prevent camera lock and fix the fade here
 /// </summary>
 [HarmonyPatch(typeof(RoomManager), nameof(RoomManager.ChangeRoom))]
 class Room_Change_Patch
