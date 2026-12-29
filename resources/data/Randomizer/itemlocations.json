@@ -413,7 +413,7 @@
         "id": "Z0513.i0",
         "name": "Coffin pickup",
         "flags": "T",
-        "logic": "doublejump"
+        "logic": "wallclimb + doublejump"
     },
     {
         "id": "Z05BZ01.i0.a",
